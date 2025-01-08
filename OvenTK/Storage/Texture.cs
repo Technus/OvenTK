@@ -104,14 +104,16 @@ public class Texture : TextureBase, IDisposable, IImageInfo
         GL.TextureParameter(handle, TextureParameterName.TextureMaxLevel, mipLevels);
 
         if (multisample is No_Multisampling)
+        {
             GL.TextureStorage2D(handle, mipLevels, format, width, height);
+
+            GL.TextureParameter(handle, TextureParameterName.TextureMinFilter, mipLevels is <= 1 ? (int)TextureMinFilter.Linear : (int)TextureMinFilter.LinearMipmapLinear);
+            GL.TextureParameter(handle, TextureParameterName.TextureMagFilter, (int)TextureMagFilter.Linear);
+            GL.TextureParameter(handle, TextureParameterName.TextureWrapS, (int)TextureWrapMode.Repeat);
+            GL.TextureParameter(handle, TextureParameterName.TextureWrapT, (int)TextureWrapMode.Repeat);
+        }
         else
             GL.TextureStorage2DMultisample(handle, multisample, format, width, height, fixedSampleLocation);
-
-        GL.TextureParameter(handle, TextureParameterName.TextureMinFilter, (int)TextureMinFilter.Linear);
-        GL.TextureParameter(handle, TextureParameterName.TextureMagFilter, (int)TextureMagFilter.Linear);
-        GL.TextureParameter(handle, TextureParameterName.TextureWrapS, (int)TextureWrapMode.Repeat);
-        GL.TextureParameter(handle, TextureParameterName.TextureWrapT, (int)TextureWrapMode.Repeat);
 
         return new(handle, width, height, target);
     }
@@ -161,7 +163,7 @@ public class Texture : TextureBase, IDisposable, IImageInfo
         GL.TextureStorage2D(handle, mipLevels, SizedInternalFormat.Rgba8, imageResult.Width, imageResult.Height);
         GL.TextureSubImage2D(handle, 0, 0, 0, imageResult.Width, imageResult.Height, PixelFormat.Rgba, PixelType.UnsignedByte, imageResult.Data);
 
-        GL.TextureParameter(handle, TextureParameterName.TextureMinFilter, (int)TextureMinFilter.Linear);
+        GL.TextureParameter(handle, TextureParameterName.TextureMinFilter, mipLevels is <= 1 ? (int)TextureMinFilter.Linear : (int)TextureMinFilter.LinearMipmapLinear);
         GL.TextureParameter(handle, TextureParameterName.TextureMagFilter, (int)TextureMagFilter.Linear);
         GL.TextureParameter(handle, TextureParameterName.TextureWrapS, (int)TextureWrapMode.Repeat);
         GL.TextureParameter(handle, TextureParameterName.TextureWrapT, (int)TextureWrapMode.Repeat);
@@ -189,7 +191,7 @@ public class Texture : TextureBase, IDisposable, IImageInfo
         foreach (var (x, y, texture) in textures)
             GL.TextureSubImage2D(handle, 0, x, y, texture.Width, texture.Height, PixelFormat.Rgba, PixelType.UnsignedByte, texture.Data);
 
-        GL.TextureParameter(handle, TextureParameterName.TextureMinFilter, (int)TextureMinFilter.Linear);
+        GL.TextureParameter(handle, TextureParameterName.TextureMinFilter, mipLevels is <= 1 ? (int)TextureMinFilter.Linear : (int)TextureMinFilter.LinearMipmapLinear);
         GL.TextureParameter(handle, TextureParameterName.TextureMagFilter, (int)TextureMagFilter.Linear);
         GL.TextureParameter(handle, TextureParameterName.TextureWrapS, (int)TextureWrapMode.Repeat);
         GL.TextureParameter(handle, TextureParameterName.TextureWrapT, (int)TextureWrapMode.Repeat);
