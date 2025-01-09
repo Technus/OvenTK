@@ -29,6 +29,7 @@
 			<ItemGroup>
 				<PackageReference Include="OpenTK.Graphics" Version="4.8.2" />
 				<Using Include="OpenTK" />
+				<Using Include="OpenTK.Graphics.Wgl.Wgl" Alias="WGL" />
 				<Using Include="OpenTK.Graphics" />
 				<Using Include="OpenTK.Mathematics" />
 			</ItemGroup>
@@ -37,6 +38,7 @@
 			<ItemGroup>
 				<PackageReference Include="OpenTK" Version="4.8.2" />
 				<Using Include="OpenTK" />
+				<Using Include="OpenTK.Graphics.Wgl.Wgl" Alias="WGL" />
 				<Using Include="OpenTK.Graphics" />
 				<Using Include="OpenTK.Mathematics" />
 			</ItemGroup>
@@ -47,6 +49,7 @@
 				<PackageReference Include="System.Memory" Version="4.6.0" />
 				<PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.0" />
 				<Using Include="OpenTK" />
+				<Using Include="OpenTK.Platform.Windows.Wgl" Alias="WGL" />
 			</ItemGroup>
 		</Otherwise>
 	</Choose>

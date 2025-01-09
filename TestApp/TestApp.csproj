@@ -17,6 +17,7 @@
 				<Using Include="OpenTK" />
 				<Using Include="OpenTK.Graphics" />
 				<Using Include="OpenTK.Mathematics" />
+				<Using Include="OpenTK.Windowing.Common" />
 			</ItemGroup>
 		</When>
 		<Otherwise>

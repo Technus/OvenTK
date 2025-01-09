@@ -9,5 +9,10 @@
     Width="800"
     Height="450"
     mc:Ignorable="d">
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type local:MainViewModel}">
+            <local:MainView />
+        </DataTemplate>
+    </Window.Resources>
     <ContentPresenter Content="{Binding}" />
 </Window>

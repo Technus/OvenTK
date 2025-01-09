@@ -1,5 +1,8 @@
 ﻿using StbImageSharp;
 using System.Diagnostics;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Security;
 
 namespace OvenTK.Lib;
 /// <summary>
@@ -7,6 +10,27 @@ namespace OvenTK.Lib;
 /// </summary>
 public static partial class Extensions
 {
+    private static readonly FieldInfo _functions = typeof(WGL).GetField("EntryPointNames", BindingFlags.NonPublic | BindingFlags.Static)!;
+    private static readonly FieldInfo _pointers = typeof(WGL).GetField("EntryPoints", BindingFlags.NonPublic | BindingFlags.Static)!;
+
+    /// <summary>
+    /// Safe lookup for OpenGL and DirectX Interop
+    /// </summary>
+    /// <remarks>Usable only after context creation...</remarks>
+    public static bool IsNVDXInterop()
+    {
+        var functions = (string[])_functions.GetValue(null)!;
+        var i = 0;
+        for (; i < functions.Length; i++)
+        {
+            if (functions[i] == "wglDXOpenDeviceNV")
+                break;
+        }
+        var pointers = (IntPtr[])_pointers.GetValue(null)!;
+
+        return pointers[i] != IntPtr.Zero;
+    }
+
     /// <summary>
     /// Throws if text is not ASCII
     /// </summary>

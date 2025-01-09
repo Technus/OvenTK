@@ -10,15 +10,8 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
-        var view = new MainView();
-        var viewModel = new MainViewModel();
-        
-        view.DataContext = viewModel;
-        view.GLWpfControl.Render += viewModel.OnRender;
-        view.GLWpfControl.SizeChanged += viewModel.OnResize;
-
         var window = new MainWindow();
-        window.DataContext = view;
+        window.DataContext = new MainViewModel();
         MainWindow = window;
         MainWindow.Show();
     }
